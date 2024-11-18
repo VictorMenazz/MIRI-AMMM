@@ -13,6 +13,26 @@
 			</ref>
             		
         </config>
+        		
+        <config default="false" name="configuration2" category="opl">
+            			
+            <ref name="P3.mod" type="model">
+			</ref>
+            			
+            <ref name="big_1.dat" type="data">
+			</ref>
+            		
+        </config>
+        		
+        <config default="false" name="configuration3" category="opl">
+            			
+            <ref name="P3a.mod" type="model">
+			</ref>
+            			
+            <ref name="big_1.dat" type="data">
+			</ref>
+            		
+        </config>
         	
     </configs>
     	

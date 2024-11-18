@@ -24,6 +24,7 @@ int K_c [ c in C ];
 
 dvar boolean x_tc [ t in T , c in C ];
 dvar boolean x_hk [ h in H , k in K ];
+dvar boolean c_unused [ c in C ];
 dvar float+ z;
 
 execute {
@@ -43,12 +44,13 @@ execute {
 };
 
 // Objective
-minimize z ;
+maximize sum ( c in C ) c_unused [ c ];
 
 subject to {
 	// Constraint 1
 	forall ( h in H )
 		sum ( k in K ) x_hk [ h , k ] == 1;
+
 	// Constraint 2
 	forall ( t in T )
 	  forall ( c in C )
@@ -60,6 +62,11 @@ subject to {
 		sum ( h in H ) (rh [ h ] * x_hk [ h , k ] * CK [ c , k ]) <= rc [ c ];
 	
 	// Constraint 4
+	//forall ( c in C )
+	  //(1/(K_c [ c ] * rc [ c ])) * (sum ( h in H ) (sum ( k in K ) rh [ h ] * x_hk [ h , k ] * CK [ c , k ])) <= z;	
+	  
+	// Constraint 5
 	forall ( c in C )
-	  (1/(K_c [ c ] * rc [ c ])) * (sum ( h in H ) (sum ( k in K ) rh [ h ] * x_hk [ h , k ] * CK [ c , k ])) <= z;	
+	  sum ( t in T ) x_tc[ t , c ] <= (nTasks*(1 - c_unused [ c ]));
+	  
 }
