@@ -20,8 +20,7 @@ dvar boolean x[i in I];         // x[i] = 1 if faculty member i is selected, 0 o
 dvar boolean y[i in I][j in I]; // y[i][j] = 1 if both i and j are in the committee, 0 otherwise
 
 // Objective function
-maximize 
-    (sum(i in I, j in I: j > i) m[i][j] * y[i][j]) / ((sum(p in P) n[p] * ((sum(p in P) n[p])-1))/2);
+maximize (sum(i in I, j in I: j > i) m[i][j] * y[i][j]) / ((sum(p in P) n[p] * ((sum(p in P) n[p])-1))/2);
 
 // Constraints
 subject to {
@@ -92,6 +91,7 @@ execute {
             write(i, " ");
         }
     }
+    writeln();
     writeln("---------------------------------");
     writeln();
 }
