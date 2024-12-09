@@ -1,11 +1,15 @@
-from instance_generator import generate_multiple_instances
+from instance_generator import generate_instances
 
 if __name__ == "__main__":
-    min_size = 8  # Starting number of faculty members
-    max_size = 100  # Maximum number of faculty members
-    step_size = 8  # Increase the size by 8 each time
-    D = 2  # Number of departments
-    n = [3, 3]  # Required members per department
-    output_folder = "generated_instances"  # Folder where the instances will be saved
+    num_instances = int(input("Enter the number of instances to generate: "))
+    N = int(input("Enter the number of faculty members (N): "))
+    D = int(input("Enter the number of departments (D): "))
+    c = int(input("Enter the total number of committee members (c): "))
 
-    generate_multiple_instances(min_size, max_size, step_size, D, n, output_folder)
+    # Ensure k is valid
+    if c > N:
+        print("Error: Committee size cannot be larger than the number of faculty members.")
+        exit(1)
+
+    # Generate the instances
+    generate_instances(num_instances, N, D, c)

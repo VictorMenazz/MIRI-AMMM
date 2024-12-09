@@ -45,7 +45,7 @@ subject to {
     }
     
     // Low compatibility pairs must have a mediator
-    forall(i in I, j in I : 0 < m[i][j] && m[i][j] < 0.15) {
+    forall(i in I, j in I : i < j && 0 < m[i][j] && m[i][j] < 0.15) {
         sum(k in I : m[i][k] > 0.85 && m[k][j] > 0.85) x[k] >= x[i] + x[j] - 1;
     }
 }

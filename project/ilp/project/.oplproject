@@ -15,6 +15,26 @@
 			</ref>
             		
         </config>
+        		
+        <config default="false" name="configuration2" category="opl">
+            			
+            <ref name="project.mod" type="model">
+			</ref>
+            			
+            <ref name="test1.dat" type="data">
+			</ref>
+            		
+        </config>
+        		
+        <config default="false" name="configuration3" category="opl">
+            			
+            <ref name="project.mod" type="model">
+			</ref>
+            			
+            <ref name="instance_1_N48_D6_c24.dat" type="data">
+			</ref>
+            		
+        </config>
         	
     </configs>
     	
