@@ -58,7 +58,7 @@ def main():
         n = data["n"]
         m = data["m"]
         time_limit = 1
-        alpha = 0.1
+        alpha = 0.3
         max_iterations = 10
 
         print("Running Greedy Constructive Algorithm...")
