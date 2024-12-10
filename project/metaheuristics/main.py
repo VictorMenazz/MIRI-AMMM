@@ -57,9 +57,8 @@ def main():
         d = data["d"]
         n = data["n"]
         m = data["m"]
-        time_limit = 1
         alpha = 0.3
-        max_iterations = 10
+        max_iterations = 75
 
         print("Running Greedy Constructive Algorithm...")
         start_time = time.time()
@@ -72,10 +71,11 @@ def main():
                 greedy_solution_print.append(greedy_solution[i] + 1)
             print(f"Greedy Solution: {greedy_solution_print}")
             print(f"Greedy Average Compatibility: {greedy_avg_compat:.4f}")
+            print(f"Greedy Execution Time: {greedy_time:.3f} seconds")
 
             print("\nRefining with Local Search...")
             start_time = time.time()
-            greedy_ls_solution, greedy_ls_avg_compat = local_search(greedy_solution, N, D, d, m, time_limit)
+            greedy_ls_solution, greedy_ls_avg_compat = local_search(greedy_solution, N, D, d, m)
             end_time = time.time()
             greedy_ls_time = end_time - start_time
             greedy_ls_solution_print = []
@@ -86,7 +86,6 @@ def main():
             print(f"Greedy + LS Execution Time: {greedy_ls_time:.3f} seconds")
         else:
             print("Not feasible solution")
-        print(f"Greedy Execution Time: {greedy_time:.3f} seconds")
 
         print("\nRunning GRASP...")
         start_time = time.time()
